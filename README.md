@@ -2,6 +2,11 @@
 
 **AICB-P2T3 · VinUniversity · May 2026**
 
+
+## Team Member:
+1. LÊ TÚ NAM -2A202600109
+2. LÊ HỮU HƯNG - 2A202600098
+
 ## Overview
 
 This project implements a production-ready evaluation and guardrail system for a RAG (Retrieval-Augmented Generation) pipeline. The system answers three critical questions: Is the RAG system working well? (RAGAS Eval) · When users attack, can it defend? (Guardrails) · When it breaks, do we know in time? (Monitoring/Blueprint).
@@ -45,10 +50,16 @@ python phase-c/full_pipeline.py       # Full stack benchmark (100 requests)
 # Phase D — Blueprint
 # See phase-d/blueprint.md
 
-# Bonus
+# Bonus (+15 pts max)
 python bonus/cross_judge.py           # Cross-judge protocol (+3)
 python bonus/prompt_guard.py          # Meta Prompt Guard (+2)
+python bonus/selfcheck_gpt.py         # SelfCheckGPT consistency detection (+4)
+python bonus/semantic_entropy.py      # Semantic entropy uncertainty (+4)
 streamlit run bonus/dashboard.py      # Eval dashboard (+3)
+# See bonus/blog_post.md for learnings documentation (+2)
+
+# View all bonus test results
+cat bonus/BONUS_TEST_RESULTS.md
 ```
 
 ## Results Summary
@@ -99,13 +110,20 @@ See `phase-d/blueprint.md`:
 - 3-incident alert playbook with root-cause trees
 - Monthly cost analysis (base: ~$362/month, optimized: ~$224/month for 100k queries)
 
-## Bonus Items (+8 pts)
+## Bonus Items (+15 pts)
 
-| Bonus | Points | File |
-|---|---|---|
-| Cross-judge protocol (gpt-4o-mini + gpt-4o) | +3 | `bonus/cross_judge.py` |
-| Meta Prompt Guard 86M (HF API) | +2 | `bonus/prompt_guard.py` |
-| Streamlit eval dashboard | +3 | `bonus/dashboard.py` |
+**Full bonus test results available in [bonus/BONUS_TEST_RESULTS.md](bonus/BONUS_TEST_RESULTS.md)**
+
+| Bonus | Points | File | Status |
+|---|---|---|---|
+| Cross-judge protocol (gpt-4o-mini + gpt-4o) | +3 | `bonus/cross_judge.py` | ✅ Implemented |
+| Meta Prompt Guard 86M (HF API) | +2 | `bonus/prompt_guard.py` | ✅ Implemented |
+| SelfCheckGPT consistency detection | +4 | `bonus/selfcheck_gpt.py` | ✅ Implemented |
+| Semantic entropy uncertainty scoring | +4 | `bonus/semantic_entropy.py` | ✅ Implemented |
+| Streamlit eval dashboard | +3 | `bonus/dashboard.py` | ✅ Implemented |
+| **Blog post** (learnings & techniques) | +2 | `bonus/blog_post.md` | ✅ Drafted |
+
+**Total Bonus Available:** 18 pts (capped at +15 max) — Select best 5 items for submission
 
 ## Lessons Learned
 
@@ -134,7 +152,7 @@ lab24/
 ├── phase-b/                        # LLM Judge (25 pts)
 ├── phase-c/                        # Guardrails Stack (35 pts)
 ├── phase-d/                        # Blueprint (10 pts)
-├── bonus/                          # Bonus items (+8 pts)
+├── bonus/                          # Bonus items (+15 pts)
 ├── scripts/run_eval.py             # CI/CD eval gate script
 └── .github/workflows/eval-gate.yml
 ```
