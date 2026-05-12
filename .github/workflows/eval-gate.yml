@@ -1,0 +1,80 @@
+name: RAG Eval Gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download spaCy model (required by presidio)
+        run: python -m spacy download en_core_web_lg
+
+      - name: Run RAGAS evaluation gate
+        run: |
+          python scripts/run_eval.py \
+            --faithfulness 0.80 \
+            --answer_relevancy 0.75 \
+            --context_precision 0.65 \
+            --context_recall 0.70
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+      - name: Upload RAGAS report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ragas-report-${{ github.run_number }}
+          path: |
+            phase-a/ragas_results.csv
+            phase-a/ragas_summary.json
+          retention-days: 30
+
+      - name: Comment PR with results
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let comment = '## RAGAS Eval Results\n\n';
+            try {
+              const summary = JSON.parse(fs.readFileSync('phase-a/ragas_summary.json', 'utf8'));
+              comment += '| Metric | Score | Target | Status |\n';
+              comment += '|---|---|---|---|\n';
+              const targets = {faithfulness: 0.80, answer_relevancy: 0.75, context_precision: 0.65, context_recall: 0.70};
+              for (const [k, v] of Object.entries(targets)) {
+                const score = summary[k] ?? 'N/A';
+                const pass = typeof score === 'number' && score >= v;
+                comment += `| ${k} | ${typeof score === 'number' ? score.toFixed(3) : score} | ${v} | ${pass ? '✅' : '❌'} |\n`;
+              }
+            } catch (e) {
+              comment += '⚠️ Could not parse ragas_summary.json\n';
+            }
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });

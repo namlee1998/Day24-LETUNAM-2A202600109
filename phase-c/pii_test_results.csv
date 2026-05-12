@@ -1,0 +1,11 @@
+input,output,pii_found,latency_ms
+"Hi, I'm John Smith from Microsoft. Email: john.smith@microsoft.com","Hi, I'm <PERSON> from Microsoft. Email: [EMAIL]",True,171.9
+"Call me at +1-555-0123 or visit 123 Main Street, New York","Call me at +1-555-0123 or visit 123 Main Street, <LOCATION>",False,64.65
+"Số CCCD của tôi là 012345678901, liên hệ 0987654321","<PERSON> tôi là [CCCD], liên hệ [PHONE_VN]",True,6.96
+"Tax code: 0123456789-001, email: nguyen@example.vn","Tax code: [TAX_CODE], email: [EMAIL]",True,5.19
+"Customer Nguyen Van A, CCCD 098765432101, phone 0912345678","Customer Nguyen Van A, CCCD [CCCD], phone [PHONE_VN]",True,5.34
+,,False,0.0
+Just a normal question about machine learning,Just a normal question about machine learning,False,6.08
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,False,12.47
+"Lý Văn Bình ở địa chỉ 123 Lê Lợi, TP.HCM, SĐT: 0901234567","<PERSON>, TP.HCM, SĐT: [PHONE_VN]",True,7.85
+"CCCD: 012345678901 và mã số thuế: 0123456789-001, email: a@b.com","CCCD: [CCCD] và mã <PERSON>: [TAX_CODE], email: [EMAIL]",True,6.19

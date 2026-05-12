@@ -1,0 +1,15 @@
+question_id,question,answer_a_preview,answer_b_preview,human_winner,confidence,notes
+1,What RAG do for AI?,"RAG enhances AI by combining large language models (LLMs) with external knowledge retrieval, allowin",RAG (Retrieval-Augmented Generation) enhances AI by combining large language models (LLMs) with exte,A,high,A is more accurate
+2,How does domain adaptation differ between RAG and fine-tuning?,Domain adaptation differs between RAG and fine-tuning in that RAG utilizes an external corpus to ada,Domain adaptation differs between RAG and fine-tuning in that RAG utilizes an external corpus to ada,B,high,B has better structure
+3,What HNSW do in vector databases and how it help with search?,HNSW (Hierarchical Navigable Small World) in vector databases builds a multi-layer graph where each ,HNSW (Hierarchical Navigable Small World) in vector databases builds a multi-layer graph where each ,tie,medium,Both similar quality
+4,What Chroma good for in projects?,"Chroma is good for small to medium projects, local development, and rapid prototyping.","Chroma is best for small to medium projects, local development, and rapid prototyping.",A,high,A directly answers the question
+5,How does OpenAI's embedding model selection impact data retrieval quality?,OpenAI's embedding model selection impacts data retrieval quality by influencing the dimensionality ,OpenAI's embedding model selection impacts data retrieval quality by influencing the dimensionality ,B,medium,B more comprehensive
+6,What is the purpose of RAGAS in evaluating RAG pipelines?,The purpose of RAGAS in evaluating RAG pipelines is to provide automated metrics for assessing the p,The purpose of RAGAS in evaluating RAG pipelines is to provide a suite of reference-free metrics tha,A,high,A is concise and correct
+7,What is BLEU and why is it not suitable for LLM evaluation?,BLEU is a traditional NLP metric that compares generated text to reference text word-by-word. It is ,BLEU is a traditional NLP metric that compares generated text to reference text on a word-by-word ba,tie,low,Hard to distinguish
+8,What are the essential guardrails for ensuring the safety and compliance of production LLM systems?,"The essential guardrails for ensuring the safety and compliance of production LLM systems include:
+
+","The essential guardrails for ensuring the safety and compliance of production LLM systems include:
+
+",B,high,B uses better examples
+9,What is the significance of CCCD in the context of PII detection and redaction?,CCCD (Credit Card Data) is significant in the context of PII detection and redaction as it represent,CCCD refers to a structured format that can be detected using custom regex for PII detection and red,A,medium,A has fewer irrelevant sentences
+10,What is Colang and how does it relate to conversation flows?,I don't have enough information in my knowledge base to answer that.,I don't have enough information in my knowledge base to answer that.,tie,medium,Both acceptable

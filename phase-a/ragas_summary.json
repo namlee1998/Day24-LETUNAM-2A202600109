@@ -1,0 +1,7 @@
+{
+  "faithfulness": 0.6406608641902759,
+  "answer_relevancy": 0.7200193298680565,
+  "context_precision": 0.9150326796901962,
+  "context_recall": 0.5509803921568628,
+  "n_questions": 51
+}
